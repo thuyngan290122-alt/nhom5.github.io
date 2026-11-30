@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyperfractionation - Nhóm 5 | Sinh học bức xạ</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e4976;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --teal: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --formula-bg: #eff6ff;
+      --formula-border: #3b82f6;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --err-bg: #fee2e2;
+      --err-border: #ef4444;
+      --err-text: #b91c1c;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header & Navigation */
+    header.navbar {
+      background-color: var(--primary);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 62px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 0;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 6px 0;
+      scrollbar-width: none;
+    }
+
+    nav.nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav.nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 11px;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    nav.nav-links a:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 6px 6px 0 0;
+    }
+
+    nav.nav-links a.active {
+      color: #ffffff;
+      font-weight: 700;
+      border-bottom: 3px solid #38bdf8;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .page-header {
+      margin-bottom: 20px;
+      border-left: 5px solid var(--accent);
+      padding-left: 16px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.75rem;
+      color: var(--primary);
+    }
+
+    .page-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-top: 0;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      color: var(--primary-light);
+      font-size: 1.08rem;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    /* Hero Section on Home */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 44px 28px;
+      text-align: center;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 20px rgba(15, 41, 66, 0.16);
+    }
+
+    .hero h1 {
+      margin: 0 0 12px 0;
+      font-size: 2.35rem;
+      letter-spacing: 0.3px;
+    }
+
+    .hero p {
+      margin: 0 auto 24px auto;
+      max-width: 640px;
+      font-size: 1.12rem;
+      color: #e2e8f0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-hero {
+      background-color: #38bdf8;
+      color: #0f2942;
+      font-size: 1.05rem;
+      padding: 12px 26px;
+      font-weight: 700;
+    }
+
+    .btn-hero:hover {
+      background-color: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background-color: #e2e8f0;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background-color: #0f766e;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger:hover {
+      background-color: #fecaca;
+    }
+
+    /* Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+
+    /* Module Cards on Home */
+    .module-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.12);
+      border-color: var(--accent);
+    }
+
+    .module-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .module-card h3 {
+      margin: 0 0 6px 0;
+      color: var(--primary);
+    }
+
+    .module-card p {
+      margin: 0 0 16px 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Formula Box (Khung công thức) */
+    .formula-box {
+      background-color: var(--formula-bg);
+      border-left: 4px solid var(--formula-border);
+      border-top: 1px solid #bfdbfe;
+      border-right: 1px solid #bfdbfe;
+      border-bottom: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.15rem;
+      color: #0f2942;
+      overflow-x: auto;
+    }
+
+    .formula-box .sub-formula {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #93c5fd;
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      background-color: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .form-group input.input-error {
+      border-color: var(--err-border);
+      background-color: #fff5f5;
+    }
+
+    .error-msg {
+      color: var(--err-text);
+      font-size: 0.83rem;
+      margin-top: 4px;
+      min-height: 18px;
+      font-weight: 500;
+    }
+
+    /* Result Boxes */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .result-grid { grid-template-columns: 1fr; }
+    }
+
+    .result-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .result-card.healthy {
+      border-top: 4px solid var(--teal);
+    }
+
+    .result-card.tumor {
+      border-top: 4px solid var(--accent);
+    }
+
+    .result-card h4 {
+      margin: 0 0 10px 0;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+
+    .metric-val {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    /* Alerts & Banners */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .alert-warning {
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .alert-danger {
+      background-color: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    .alert-info {
+      background-color: #e0f2fe;
+      border: 1px solid #38bdf8;
+      color: #075985;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Worked Example Box */
+    .example-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .example-box h3 {
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td input {
+      width: 90px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    /* Details / Collapsible */
+    details.advanced-box {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+
+    details.advanced-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary-light);
+      user-select: none;
+    }
+
+    /* Slider */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Canvas Chart */
+    .chart-container {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Member Grid (4 cols desktop, 2 cols mobile per wireframe note) */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .member-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .member-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .member-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px auto;
+      border: 2px solid #7dd3fc;
+    }
+
+    .member-role {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .member-card h4 {
+      margin: 4px 0;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .member-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Reference List */
+    .ref-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .ref-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.9rem;
+      margin-top: 36px;
+    }
+
+    footer .module-ref-note {
+      color: #7dd3fc;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .badge-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH MENU CHUNG CHO MỌI TRANG -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#trang-chu" class="brand" data-route="trang-chu">
+        <span class="brand-badge">RAD-BIO</span>
+        <span>Hyperfractionation</span>
+      </a>
+      <nav class="nav-links" id="mainNav">
+        <a href="#trang-chu" data-route="trang-chu" class="active">Trang chủ</a>
+        <a href="#ly-thuyet" data-route="ly-thuyet">Lý thuyết</a>
+        <a href="#module-1" data-route="module-1">Module 1</a>
+        <a href="#module-2" data-route="module-2">Module 2</a>
+        <a href="#module-3" data-route="module-3">Module 3</a>
+        <a href="#module-4" data-route="module-4">Module 4</a>
+        <a href="#bang-chung" data-route="bang-chung">Bằng chứng</a>
+        <a href="#tai-lieu" data-route="tai-lieu">Tài liệu</a>
+        <a href="#thanh-vien" data-route="thanh-vien">Thành viên</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- TRANG 1: TRANG CHỦ                                        -->
+    <!-- ========================================================= -->
+    <section id="page-trang-chu" class="page-section active">
+      <div class="hero">
+        <h1>Hyperfractionation</h1>
+        <p>Công cụ tính BED và hiệu chỉnh phân liều trong xạ trị. Môn Sinh học bức xạ.</p>
+        <a href="#home-modules" class="btn btn-hero">Bắt đầu tính ↓</a>
+      </div>
+
+      <h2 id="home-modules">Các Module tính toán lâm sàng</h2>
+      <div class="grid-4">
+        <div class="module-card">
+          <div>
+            <div class="module-icon">M1</div>
+            <h3>Module 1</h3>
+            <p><strong>BED không tái sinh</strong><br>Tính BED và EQD2 cơ bản cho mô lành và mô bướu.</p>
+          </div>
+          <a href="#module-1" data-route="module-1" class="btn btn-sm">Mở Module 1 →</a>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <div class="module-icon">M2</div>
+            <h3>Module 2</h3>
+            <p><strong>BED có tái sinh</strong><br>Xét tác động tăng sinh tế bào theo thời gian điều trị T.</p>
+          </div>
+          <a href="#module-2" data-route="module-2" class="btn btn-sm">Mở Module 2 →</a>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <div class="module-icon">M3</div>
+            <h3>Module 3</h3>
+            <p><strong>Chuyển đổi phác đồ</strong><br>Tìm phác đồ tương đương BED trên mô giới hạn.</p>
+          </div>
+          <a href="#module-3" data-route="module-3" class="btn btn-sm">Mở Module 3 →</a>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <div class="module-icon">M4</div>
+            <h3>Module 4</h3>
+            <p><strong>Sửa sai phân liều</strong><br>Tính liều bù cho các buổi còn lại khi xạ sai liều.</p>
+          </div>
+          <a href="#module-4" data-route="module-4" class="btn btn-sm">Mở Module 4 →</a>
+        </div>
+      </div>
+
+      <h2>Tổng quan nhanh</h2>
+      <div class="grid-3">
+        <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h3>Hyperfractionation là gì?</h3>
+            <p class="line-clamp-3">Chia tổng liều thành nhiều buổi nhỏ (1,1–1,2 Gy), xạ 2 lần mỗi ngày, cách nhau ít nhất 6 giờ.</p>
+          </div>
+          <div><a href="#ly-thuyet" data-route="ly-thuyet" class="btn btn-secondary btn-sm">Mở Lý thuyết</a></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h3>Công thức BED</h3>
+            <div class="formula-box" style="margin: 8px 0; padding: 10px 12px; font-size: 1.02rem;">
+              BED = n &middot; d &middot; (1 + d / (&alpha;/&beta;))
+            </div>
+          </div>
+          <div><a href="#module-1" data-route="module-1" class="btn btn-secondary btn-sm">Mở Công cụ</a></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h3>Cách dùng</h3>
+            <p class="line-clamp-3">Chọn module, nhập số liệu, bấm Tính, xem kết quả cho mô lành và mô bướu.</p>
+          </div>
+          <div><a href="#module-1" data-route="module-1" class="btn btn-secondary btn-sm">Mở ngay</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TRANG 2: MODULE 1 - BED KHÔNG TÍNH TÁI SINH               -->
+    <!-- ========================================================= -->
+    <section id="page-module-1" class="page-section">
+      <div class="page-header">
+        <h1>Module 1: BED không tính tái sinh</h1>
+        <p>Tính BED và EQD2 cho mô lành và mô bướu từ số buổi và liều mỗi buổi.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="badge-step">2</span> Lý thuyết ngắn</h2>
+        <div class="formula-box">
+          <div><strong>BED</strong> = n &middot; d &middot; (1 + d / (&alpha;/&beta;))</div>
+          <div class="sub-formula"><strong>EQD2</strong> = BED / (1 + 2 / (&alpha;/&beta;))</div>
+        </div>
+        <p style="margin-bottom:0; color: var(--muted);">
+          Trong đó: <strong>n</strong> là số buổi xạ; <strong>d</strong> là liều mỗi buổi (Gy); <strong>&alpha;/&beta;</strong> là tham số đặc trưng của mô. Mô phản ứng muộn thường có &alpha;/&beta; &approx; 3 Gy, mô bướu thường &alpha;/&beta; &approx; 10 Gy.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2><span class="badge-step">3</span> Công cụ tính</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="m1-n">Số buổi n (nguyên dương)</label>
+            <input type="number" id="m1-n" placeholder="vd: 35" step="1" min="1" />
+            <div class="error-msg" id="err-m1-n"></div>
+          </div>
+          <div class="form-group">
+            <label for="m1-d">Liều mỗi buổi d (Gy)</label>
+            <input type="number" id="m1-d" placeholder="vd: 2" step="any" />
+            <div class="error-msg" id="err-m1-d"></div>
+          </div>
+          <div class="form-group">
+            <label for="m1-ab-healthy">&alpha;/&beta; mô lành (Gy)</label>
+            <input type="number" id="m1-ab-healthy" value="3" step="any" />
+            <div class="error-msg" id="err-m1-ab-healthy"></div>
+          </div>
+          <div class="form-group">
+            <label for="m1-ab-tumor">&alpha;/&beta; mô bướu (Gy)</label>
+            <input type="number" id="m1-ab-tumor" value="10" step="any" />
+            <div class="error-msg" id="err-m1-ab-tumor"></div>
+          </div>
+        </div>
+
+        <button class="btn" id="btn-m1-calc">Tính BED</button>
+
+        <div class="result-grid" id="m1-results">
+          <div class="result-card healthy">
+            <h4>Mô lành (&alpha;/&beta; = <span id="m1-res-ab-h">3</span> Gy)</h4>
+            <div class="metric-row">
+              <span>BED mô lành:</span>
+              <span class="metric-val" id="m1-bed-h">... Gy</span>
+            </div>
+            <div class="metric-row">
+              <span>EQD2 mô lành:</span>
+              <span class="metric-val" id="m1-eqd2-h">... Gy</span>
+            </div>
+          </div>
+          <div class="result-card tumor">
+            <h4>Mô bướu (&alpha;/&beta; = <span id="m1-res-ab-t">10</span> Gy)</h4>
+            <div class="metric-row">
+              <span>BED mô bướu:</span>
+              <span class="metric-val" id="m1-bed-t">... Gy</span>
+            </div>
+            <div class="metric-row">
+              <span>EQD2 mô bướu:</span>
+              <span class="metric-val" id="m1-eqd2-t">... Gy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng so sánh 2 phác đồ cạnh nhau (theo ghi chú thiết kế 4) -->
+        <div id="m1-compare-wrap" class="hidden" style="margin-top: 20px;">
+          <h3>Bảng so sánh trực quan với phác đồ chuẩn (70 Gy / 35 buổi, d = 2 Gy)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Chỉ số</th>
+                  <th>Phác đồ chuẩn (35 &times; 2 Gy)</th>
+                  <th>Phác đồ đang tính (<span id="m1-cmp-label">-</span>)</th>
+                  <th>Chênh lệch</th>
+                </tr>
+              </thead>
+              <tbody id="m1-compare-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h3><span class="badge-step">4</span> Ví dụ mẫu có lời giải</h3>
+        <p><strong>Đề bài:</strong> So sánh phác đồ chuẩn <strong>70 Gy / 35 buổi</strong> (d = 2 Gy) và phác đồ Hyperfractionation <strong>80,5 Gy / 70 buổi</strong> (d = 1,15 Gy), xạ 2 lần mỗi ngày.</p>
+        <p><strong>Bước 1 — Tính BED mô lành (&alpha;/&beta; = 3 Gy):</strong><br>
+          &bull; Phác đồ chuẩn: BED = 35 &times; 2 &times; (1 + 2/3) = <strong>116,7 Gy</strong> (EQD2 = 70,0 Gy)<br>
+          &bull; Hyperfractionation: BED = 70 &times; 1,15 &times; (1 + 1,15/3) = <strong>111,4 Gy</strong> (EQD2 = 66,8 Gy)
+        </p>
+        <p><strong>Bước 2 — Tính BED mô bướu (&alpha;/&beta; = 10 Gy):</strong><br>
+          &bull; Phác đồ chuẩn: BED = 35 &times; 2 &times; (1 + 2/10) = <strong>84,0 Gy</strong> (EQD2 = 70,0 Gy)<br>
+          &bull; Hyperfractionation: BED = 70 &times; 1,15 &times; (1 + 1,15/10) = <strong>89,8 Gy</strong> (EQD2 = 74,8 Gy)
+        </p>
+        <p><strong>Bước 3 — So sánh:</strong> Phác đồ Hyperfractionation giúp <strong>giảm độc tính mô muộn</strong> (111,4 &lt; 116,7 Gy) đồng thời <strong>tăng hiệu quả diệt bướu</strong> (89,8 &gt; 84,0 Gy).</p>
+        <button class="btn btn-teal btn-sm" id="btn-m1-example">Nạp ví dụ vào công cụ</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TRANG 3: MODULE 2 - BED CÓ TÍNH TÁI SINH                  -->
+    <!-- ========================================================= -->
+    <section id="page-module-2" class="page-section">
+      <div class="page-header">
+        <h1>Module 2: BED có tính tái sinh</h1>
+        <p>Thêm tác động tái sinh tế bào theo thời gian điều trị.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="badge-step">2</span> Lý thuyết ngắn</h2>
+        <div class="formula-box">
+          BED = n &middot; d &middot; (1 + d / (&alpha;/&beta;)) &minus; K &middot; (T &minus; T<sub>k</sub>)
+        </div>
+        <p style="margin-bottom:0; color: var(--muted);">
+          <strong>T:</strong> tổng thời gian điều trị (ngày). <strong>T<sub>k</sub>:</strong> ngày bắt đầu tái sinh nhanh. <strong>K:</strong> liều BED mất mỗi ngày (Gy/ngày). Chỉ trừ khi T &gt; T<sub>k</sub>. Mô phản ứng muộn coi như không tái sinh trong thời gian xạ trị.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2><span class="badge-step">3</span> Công cụ tính</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="m2-n">Số buổi n</label>
+            <input type="number" id="m2-n" placeholder="vd: 35" step="1" min="1" />
+          </div>
+          <div class="form-group">
+            <label for="m2-d">Liều mỗi buổi d (Gy)</label>
+            <input type="number" id="m2-d" placeholder="vd: 2" step="any" />
+          </div>
+          <div class="form-group">
+            <label for="m2-ab-healthy">&alpha;/&beta; mô lành (Gy)</label>
+            <input type="number" id="m2-ab-healthy" value="3" step="any" />
+          </div>
+          <div class="form-group">
+            <label for="m2-ab-tumor">&alpha;/&beta; mô bướu (Gy)</label>
+            <input type="number" id="m2-ab-tumor" value="10" step="any" />
+          </div>
+          <div class="form-group">
+            <label for="m2-T">Tổng thời gian điều trị T (ngày)</label>
+            <input type="number" id="m2-T" placeholder="vd: 47" step="1" min="1" />
+            <div class="slider-row">
+              <span style="font-size:0.82rem; color:var(--muted);">1d</span>
+              <input type="range" id="m2-T-slider" min="1" max="90" value="47" />
+              <span style="font-size:0.82rem; color:var(--muted);">90d</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="m2-Tk">Ngày bắt đầu tái sinh nhanh T<sub>k</sub> (ngày)</label>
+            <input type="number" id="m2-Tk" value="28" step="1" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="m2-K">Liều mất mỗi ngày K (Gy/ngày)</label>
+            <input type="number" id="m2-K" value="0.9" step="any" min="0" />
+          </div>
+        </div>
+
+        <!-- Tùy chọn nâng cao ẩn trong mục mở rộng theo ghi chú thiết kế 4 -->
+        <details class="advanced-box">
+          <summary>Tùy chọn nâng cao: Hệ số sửa chữa chưa hoàn toàn H<sub>m</sub> (cho phác đồ 2 lần mỗi ngày)</summary>
+          <p style="font-size:0.88rem; color:var(--muted); margin: 8px 0;">
+            Khi xạ 2 lần/ngày với khoảng nghỉ ngắn (&Delta;t &lt; 6 giờ), tế bào chưa sửa chữa hoàn toàn tổn thương dưới liều chết:
+            <code>BED = n&middot;d&middot;[1 + (d / (&alpha;/&beta;))&middot;(1 + H<sub>m</sub>)] &minus; K&middot;(T &minus; T<sub>k</sub>)</code>.
+          </p>
+          <div class="form-grid" style="margin-bottom:0;">
+            <div class="form-group">
+              <label for="m2-hm">Hệ số H<sub>m</sub> (mặc định 0 = sửa chữa hoàn toàn)</label>
+              <input type="number" id="m2-hm" value="0" step="0.01" min="0" max="1" />
+            </div>
+          </div>
+        </details>
+
+        <div style="margin-top: 16px;">
+          <button class="btn" id="btn-m2-calc">Tính BED</button>
+        </div>
+
+        <div id="m2-warning-tk" class="alert alert-warning hidden">
+          <span>&#9888;&#65039;</span>
+          <span><strong>Thông báo:</strong> Tổng thời gian T &le; T<sub>k</sub> nên chưa xảy ra giai đoạn tái sinh nhanh (phần BED mất = 0,0 Gy).</span>
+        </div>
+
+        <div id="m2-err-box" class="alert alert-danger hidden"></div>
+
+        <div class="result-grid">
+          <div class="result-card healthy">
+            <h4>Mô lành (không tính tái sinh)</h4>
+            <div class="metric-row">
+              <span>BED mô lành:</span>
+              <span class="metric-val" id="m2-bed-h">... Gy</span>
+            </div>
+          </div>
+          <div class="result-card tumor">
+            <h4>Mô bướu (có tính tái sinh)</h4>
+            <div class="metric-row">
+              <span>BED không tái sinh:</span>
+              <span class="metric-val" id="m2-bed-t-norep">... Gy</span>
+            </div>
+            <div class="metric-row">
+              <span>Phần mất do tái sinh:</span>
+              <span class="metric-val" style="color:#b91c1c;" id="m2-bed-t-loss">... Gy</span>
+            </div>
+            <div class="metric-row">
+              <span>BED có tái sinh:</span>
+              <span class="metric-val" style="color:#0284c7;" id="m2-bed-t-rep">... Gy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <h3 style="margin-bottom:4px;">Biểu đồ BED mô bướu theo tổng thời gian điều trị T</h3>
+          <p style="font-size:0.85rem; color:var(--muted); margin-top:0;">Kéo thanh trượt T ở trên để quan sát đường BED giảm dần khi T vượt quá mốc T<sub>k</sub></p>
+          <canvas id="m2-chart" width="760" height="290"></canvas>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h3><span class="badge-step">5</span> Ví dụ mẫu có lời giải</h3>
+        <p><strong>Đề bài:</strong> Phác đồ <strong>70 Gy / 35 buổi</strong> (d = 2 Gy), tổng thời gian <strong>T = 47 ngày</strong>, mốc tái sinh nhanh <strong>T<sub>k</sub> = 28 ngày</strong>, tốc độ mất liều <strong>K = 0,9 Gy/ngày</strong>, mô bướu <strong>&alpha;/&beta; = 10 Gy</strong>.</p>
+        <p><strong>Bước giải:</strong><br>
+          &bull; BED không tái sinh = 35 &times; 2 &times; (1 + 2/10) = <strong>84,0 Gy</strong><br>
+          &bull; Phần mất do tái sinh = 0,9 &times; (47 &minus; 28) = <strong>17,1 Gy</strong><br>
+          &bull; <strong>Đáp án:</strong> BED có tái sinh = 84,0 &minus; 17,1 = <strong>66,9 Gy</strong>
+        </p>
+        <button class="btn btn-teal btn-sm" id="btn-m2-example">Nạp ví dụ vào công cụ</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TRANG 4: MODULE 3 - CHUYỂN ĐỔI PHÁC ĐỒ ĐIỀU TRỊ           -->
+    <!-- ========================================================= -->
+    <section id="page-module-3" class="page-section">
+      <div class="page-header">
+        <h1>Module 3: Chuyển đổi phác đồ điều trị</h1>
+        <p>Từ phác đồ A, tìm phác đồ B có BED tương đương trên mô giới hạn.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="badge-step">2</span> Lý thuyết ngắn</h2>
+        <div class="formula-box">
+          <div><strong>Nguyên tắc tương đương:</strong> BED<sub>A</sub> = BED<sub>B</sub> (trên mô giới hạn &alpha;/&beta;)</div>
+          <div class="sub-formula">
+            &bull; Biết số buổi <strong>n</strong>, tìm <strong>d</strong>: &nbsp; d<sup>2</sup> + (&alpha;/&beta;)&middot;d &minus; (&alpha;/&beta;)&middot;BED / n = 0 &nbsp;&rArr;&nbsp; d = [ &minus;(&alpha;/&beta;) + &radic;((&alpha;/&beta;)<sup>2</sup> + 4&middot;(&alpha;/&beta;)&middot;BED / n) ] / 2
+          </div>
+          <div class="sub-formula">
+            &bull; Biết liều mỗi buổi <strong>d</strong>, tìm tổng liều <strong>D</strong> và số buổi <strong>n</strong>: &nbsp; D = BED / (1 + d / (&alpha;/&beta;)), &nbsp; n = D / d
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="badge-step">3</span> Công cụ tính</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="m3-na">Phác đồ A: Số buổi n<sub>A</sub></label>
+            <input type="number" id="m3-na" placeholder="vd: 35" step="1" min="1" />
+          </div>
+          <div class="form-group">
+            <label for="m3-da">Phác đồ A: Liều mỗi buổi d<sub>A</sub> (Gy)</label>
+            <input type="number" id="m3-da" placeholder="vd: 2" step="any" />
+          </div>
+          <div class="form-group">
+            <label for="m3-ab">&alpha;/&beta; mô giới hạn (Gy)</label>
+            <input type="number" id="m3-ab" value="3" step="any" />
+          </div>
+          <div class="form-group">
+            <label for="m3-mode">Kiểu bài toán</label>
+            <select id="m3-mode">
+              <option value="keep_n">Giữ n tìm d</option>
+              <option value="keep_d">Giữ d tìm n</option>
+              <option value="hypo_to_conv">Hypofractionation sang quy ước</option>
+              <option value="conv_to_hypo" selected>Quy ước sang hyperfractionation</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="m3-fixed-val" id="m3-fixed-label">Liều phân liều nhỏ cố định d<sub>B</sub> (Gy) cho phác đồ B</label>
+            <input type="number" id="m3-fixed-val" placeholder="vd: 1.15" step="any" />
+          </div>
+        </div>
+
+        <button class="btn" id="btn-m3-calc">Chuyển đổi</button>
+
+        <div id="m3-err-box" class="alert alert-danger hidden"></div>
+
+        <div style="margin-top: 20px;">
+          <h3><span class="badge-step">4</span> Kết quả: Phác đồ B và so sánh</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phác đồ</th>
+                  <th>Số buổi n</th>
+                  <th>Liều/buổi d (Gy)</th>
+                  <th>Tổng liều D (Gy)</th>
+                  <th>BED mô lành (&alpha;/&beta;=3)</th>
+                  <th>BED mô bướu (&alpha;/&beta;=10)</th>
+                </tr>
+              </thead>
+              <tbody id="m3-result-body">
+                <tr>
+                  <td><strong>Phác đồ A</strong></td>
+                  <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                </tr>
+                <tr>
+                  <td><strong>Phác đồ B</strong></td>
+                  <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="m3-rounding-note" style="font-size:0.88rem; color:var(--muted); margin-top:8px;"></p>
+
+          <div id="m3-threshold-warn" class="alert alert-danger hidden">
+            <span>&#9888;&#65039;</span>
+            <span id="m3-threshold-text">Cảnh báo: BED mô bướu của B thấp hơn A hoặc BED mô lành vượt ngưỡng cho phép.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h3><span class="badge-step">5</span> Ví dụ mẫu có lời giải</h3>
+        <p><strong>Đề bài:</strong> Chuyển phác đồ <strong>70 Gy / 35 buổi</strong> (d = 2 Gy) sang phân liều nhỏ <strong>d = 1,15 Gy</strong>, giữ nguyên BED mô muộn (&alpha;/&beta; = 3 Gy) = <strong>116,7 Gy</strong>.</p>
+        <p><strong>Bước giải:</strong><br>
+          &bull; Tổng liều lý thuyết: D = 116,7 / (1 + 1,15/3) &approx; <strong>84,3 Gy</strong><br>
+          &bull; Số buổi: n = 84,3 / 1,15 &approx; 73,34 &rArr; làm tròn thành <strong>73 buổi</strong> (tổng liều thực tế <strong>84,0 Gy</strong>).
+        </p>
+        <button class="btn btn-teal btn-sm" id="btn-m3-example">Nạp ví dụ vào công cụ</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TRANG 5: MODULE 4 - SỬA SAI PHÂN LIỀU                     -->
+    <!-- ========================================================= -->
+    <section id="page-module-4" class="page-section">
+      <div class="page-header">
+        <h1>Module 4: Sửa sai phân liều</h1>
+        <p>Khi một số buổi xạ sai liều, tính liều bù cho các buổi còn lại.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="badge-step">2</span> Lý thuyết ngắn</h2>
+        <div class="formula-box">
+          <div><strong>BED<sub>còn cần</sub></strong> = BED<sub>mục tiêu</sub> &minus; BED<sub>đã xạ</sub></div>
+          <div class="sub-formula">
+            Giải liều bù <strong>d</strong> từ phương trình: &nbsp; m &middot; d &middot; (1 + d / (&alpha;/&beta;)) = BED<sub>còn cần</sub> &nbsp; (với <strong>m</strong> là số buổi còn lại)
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="badge-step">3</span> Kế hoạch gốc</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="m4-n">Tổng số buổi kế hoạch n</label>
+            <input type="number" id="m4-n" value="30" step="1" min="2" />
+          </div>
+          <div class="form-group">
+            <label for="m4-d">Liều kế hoạch mỗi buổi d (Gy)</label>
+            <input type="number" id="m4-d" value="2" step="any" />
+          </div>
+          <div class="form-group">
+            <label for="m4-ab">&alpha;/&beta; mô giới hạn (Gy)</label>
+            <input type="number" id="m4-ab" value="3" step="any" />
+          </div>
+          <div class="form-group">
+            <label for="m4-m">Số buổi còn lại m</label>
+            <input type="number" id="m4-m" value="25" step="1" min="1" />
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;"><span class="badge-step">4</span> Các buổi đã xạ</h3>
+        <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">
+          Nhập danh sách các buổi đã thực hiện (mặc định liều thực tế bằng liều kế hoạch, sửa lại buổi bị xạ sai liều).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Buổi</th>
+                <th>Liều kế hoạch (Gy)</th>
+                <th>Liều thực tế (Gy)</th>
+                <th>BED buổi (Gy)</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="m4-sessions-body"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="btn-m4-add-row">+ Thêm buổi</button>
+          <button class="btn" id="btn-m4-calc">Tính liều bù</button>
+        </div>
+
+        <div id="m4-err-box" class="alert alert-danger hidden"></div>
+
+        <div class="result-grid">
+          <div class="result-card healthy">
+            <h4>Kết quả hiệu chỉnh liều bù</h4>
+            <div class="metric-row">
+              <span>BED mục tiêu:</span>
+              <span class="metric-val" id="m4-bed-target">... Gy</span>
+            </div>
+            <div class="metric-row">
+              <span>BED đã xạ:</span>
+              <span class="metric-val" id="m4-bed-done">... Gy</span>
+            </div>
+            <div class="metric-row">
+              <span>BED còn cần:</span>
+              <span class="metric-val" id="m4-bed-rem">... Gy</span>
+            </div>
+            <div class="metric-row">
+              <span>Liều bù mỗi buổi (m buổi):</span>
+              <span class="metric-val" style="color:#0284c7;" id="m4-d-comp">... Gy</span>
+            </div>
+            <div class="metric-row">
+              <span>Tổng liều mới cả liệu trình:</span>
+              <span class="metric-val" id="m4-total-new">... Gy</span>
+            </div>
+          </div>
+
+          <div class="result-card tumor">
+            <h4>Kiểm tra tương đương sinh học (Mục tiêu / Sau bù)</h4>
+            <div class="metric-row">
+              <span>BED mô lành (&alpha;/&beta; = 3):</span>
+              <span class="metric-val" id="m4-chk-healthy">... / ... Gy</span>
+            </div>
+            <div class="metric-row">
+              <span>BED mô bướu (&alpha;/&beta; = 10):</span>
+              <span class="metric-val" id="m4-chk-tumor">... / ... Gy</span>
+            </div>
+            <div id="m4-dev-warn" class="alert alert-warning hidden" style="margin-top:10px; padding:8px 12px; font-size:0.86rem;"></div>
+          </div>
+        </div>
+
+        <!-- Hộp màu vàng cố định dưới công cụ theo ghi chú thiết kế 4 -->
+        <div class="alert alert-warning" style="margin-top:18px; font-weight:600;">
+          <span>&#9888;&#65039;</span>
+          <span>Công cụ học tập, không thay quyết định của bác sĩ xạ trị và vật lý y khoa.</span>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h3><span class="badge-step">5</span> Ví dụ mẫu có lời giải</h3>
+        <p><strong>Đề bài:</strong> Kế hoạch <strong>60 Gy / 30 buổi</strong> (d = 2 Gy), &alpha;/&beta; = 3 Gy (BED mục tiêu = <strong>100,0 Gy</strong>). Sau 5 buổi đầu (trong đó buổi 5 xạ nhầm <strong>3 Gy</strong>, 4 buổi đầu đúng 2 Gy), còn <strong>m = 25 buổi</strong>.</p>
+        <p><strong>Bước giải:</strong><br>
+          &bull; BED đã xạ = 4 &times; 3,33 + 6,0 = <strong>19,3 Gy</strong><br>
+          &bull; BED còn cần = 100,0 &minus; 19,3 = <strong>80,7 Gy</strong><br>
+          &bull; Giải phương trình bậc hai với m = 25 &rArr; <strong>Đáp án: d &approx; 1,95 Gy/buổi</strong>.
+        </p>
+        <button class="btn btn-teal btn-sm" id="btn-m4-example">Nạp ví dụ vào công cụ</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TRANG 6A: LÝ THUYẾT                                       -->
+    <!-- ========================================================= -->
+    <section id="page-ly-thuyet" class="page-section">
+      <div class="page-header">
+        <h1>Cơ sở lý thuyết Sinh học bức xạ</h1>
+        <p>Mô hình tuyến tính – bậc hai (LQ), nguyên lý 5R và cơ sở sinh học của Hyperfractionation.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Mô hình Tuyến tính – Bậc hai (LQ)</h2>
+          <div class="formula-box">
+            S = exp(&minus;&alpha;D &minus; &beta;D<sup>2</sup>)
+          </div>
+          <p>
+            Trong đó <strong>S</strong> là tỷ lệ tế bào sống sót sau liều chiếu <strong>D</strong>; thành phần <strong>&alpha;D</strong> đại diện cho đứt gãy chuỗi kép DNA trực tiếp (không sửa chữa được), còn <strong>&beta;D<sup>2</sup></strong> đại diện cho tích lũy tổn thương dưới liều chết (có thể sửa chữa).
+          </p>
+          <p style="margin-bottom:0;">
+            Tỷ số <strong>&alpha;/&beta;</strong> đo độ cong của đường cong sống sót: mô đáp ứng muộn (&alpha;/&beta; thấp &approx; 3 Gy) nhạy với kích thước mỗi phân liều <em>d</em>, nên giảm <em>d</em> xuống 1,1–1,2 Gy giúp bảo vệ mô lành vượt trội.
+          </p>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <h2>Đường cong sống sót tế bào (LQ)</h2>
+          <svg viewBox="0 0 420 245" style="max-width:100%; height:auto; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+            <!-- Axes -->
+            <line x1="50" y1="20" x2="50" y2="205" stroke="#334155" stroke-width="2" />
+            <line x1="50" y1="205" x2="395" y2="205" stroke="#334155" stroke-width="2" />
+            <text x="15" y="115" fill="#334155" font-size="11" transform="rotate(-90 15,115)">Log tỷ lệ sống sót (ln S)</text>
+            <text x="200" y="232" fill="#334155" font-size="11">Liều chiếu D (Gy)</text>
+            <!-- Grid -->
+            <line x1="50" y1="80" x2="390" y2="80" stroke="#cbd5e1" stroke-dasharray="4" />
+            <line x1="50" y1="145" x2="390" y2="145" stroke="#cbd5e1" stroke-dasharray="4" />
+            <!-- Early / Tumor curve (high alpha/beta = 10 Gy, steeper initial, straighter) -->
+            <path d="M 50 25 Q 190 95, 360 185" fill="none" stroke="#0284c7" stroke-width="3" />
+            <!-- Late / Normal curve (low alpha/beta = 3 Gy, broad shoulder, bends sharply) -->
+            <path d="M 50 25 Q 175 45, 305 198" fill="none" stroke="#0d9488" stroke-width="3" stroke-dasharray="6,3" />
+            <!-- Legend -->
+            <rect x="175" y="25" width="205" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+            <line x1="185" y1="40" x2="210" y2="40" stroke="#0284c7" stroke-width="3" />
+            <text x="216" y="44" fill="#1e293b" font-size="11">Mô bướu / Mô sớm (&alpha;/&beta; &approx; 10 Gy)</text>
+            <line x1="185" y1="60" x2="210" y2="60" stroke="#0d9488" stroke-width="3" stroke-dasharray="5,2" />
+            <text x="216" y="64" fill="#1e293b" font-size="11">Mô lành muộn (&alpha;/&beta; &approx; 3 Gy)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Nguyên lý 5R trong xạ trị phân liều</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nguyên lý (5R)</th>
+                <th>Cơ chế sinh học</th>
+                <th>Ý nghĩa trong Hyperfractionation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Repair</strong> (Sửa chữa)</td>
+                <td>Tế bào sửa chữa tổn thương DNA dưới liều chết (SLD) giữa hai phân liều.</td>
+                <td>Khoảng nghỉ &ge; 6 giờ giúp mô lành sửa chữa gần như hoàn toàn.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Repopulation</strong> (Tái quần thể)</td>
+                <td>Tế bào sống sót tăng tốc phân chia sau mốc thời gian T<sub>k</sub>.</td>
+                <td>Xạ 2 lần/ngày giúp nâng tổng liều mà không kéo dài thời gian điều trị.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Redistribution</strong> (Phân bố lại)</td>
+                <td>Tế bào chuyển từ pha kháng xạ (pha S) sang pha nhạy xạ (pha G2/M).</td>
+                <td>Tăng số buổi chiếu giúp bắt trúng nhiều tế bào bướu ở pha nhạy xạ hơn.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Reoxygenation</strong> (Tái oxy hóa)</td>
+                <td>Vùng bướu thiếu oxy được cấp máu trở lại sau khi lớp tế bào ngoài chết đi.</td>
+                <td>Làm tăng độ nhạy bức xạ của lõi bướu thiếu oxy qua từng phân liều.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Radiosensitivity</strong> (Độ nhạy xạ)</td>
+                <td>Độ nhạy xạ nội tại đặc trưng bởi tỷ số &alpha;/&beta; của từng loại mô.</td>
+                <td>Khai thác chênh lệch &alpha;/&beta; giữa mô lành (3 Gy) và mô bướu (10 Gy).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>3. Bảng &alpha;/&beta; mô sớm và mô muộn</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nhóm mô / Cơ quan</th>
+                  <th>Phân loại</th>
+                  <th>&alpha;/&beta; tham chiếu (Gy)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Ung thư biểu mô đầu cổ, phổi</td>
+                  <td>Mô bướu</td>
+                  <td><strong>10 Gy</strong> (8 – 12 Gy)</td>
+                </tr>
+                <tr>
+                  <td>Niêm mạc miệng, da (phản ứng cấp)</td>
+                  <td>Mô đáp ứng sớm</td>
+                  <td><strong>10 Gy</strong> (7 – 10 Gy)</td>
+                </tr>
+                <tr>
+                  <td>Tủy sống, thân não</td>
+                  <td>Mô đáp ứng muộn</td>
+                  <td><strong>2 Gy</strong> (1,5 – 2,5 Gy)</td>
+                </tr>
+                <tr>
+                  <td>Phổi (xơ hóa), thận, trực tràng, mô liên kết</td>
+                  <td>Mô đáp ứng muộn</td>
+                  <td><strong>3 Gy</strong> (2 – 4 Gy)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>4. Giải thích ngắn về BED và EQD2</h2>
+          <p><strong>BED (Biologically Effective Dose):</strong> Liều hiệu dụng sinh học, biểu thị tổng liều lý thuyết nếu chia thành vô số phân liều cực nhỏ (d &rarr; 0). Dùng để so sánh tác động sinh học giữa các phác đồ khác nhau.</p>
+          <p style="margin-bottom:0;"><strong>EQD2 (Equivalent Dose in 2 Gy fractions):</strong> Liều tương đương khi quy đổi về phác đồ chuẩn 2 Gy/buổi, giúp bác sĩ dễ đối chiếu với ngưỡng chịu đựng lâm sàng quen thuộc.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>5. Độc tính cấp – muộn và cách xử trí</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Loại độc tính</th>
+                <th>Biểu hiện lâm sàng</th>
+                <th>Xu hướng ở Hyperfractionation &amp; Xử trí</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Độc tính cấp</strong><br>(Trong &amp; ngay sau xạ)</td>
+                <td>Viêm niêm mạc miệng/hầu họng, viêm thực quản, viêm da đỏ rát.</td>
+                <td><strong>Tăng lên</strong> do tổng liều tuần cao. Xử trí: súc miệng giảm đau, hỗ trợ dinh dưỡng, kháng viêm tại chỗ, hạn chế ngắt quãng điều trị.</td>
+              </tr>
+              <tr>
+                <td><strong>Độc tính muộn</strong><br>(&gt; 3–6 tháng sau xạ)</td>
+                <td>Xơ hóa mô mềm, hoại tử xương hàm, hẹp thực quản, viêm tủy bức xạ.</td>
+                <td><strong>Giảm hoặc không tăng</strong> nhờ liều mỗi buổi nhỏ (1,1–1,2 Gy) và khoảng nghỉ giữa 2 buổi &ge; 6 giờ để mô lành sửa chữa.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>6. Ưu điểm và nhược điểm của Hyperfractionation</h2>
+        <div class="grid-2">
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:16px;">
+            <h3 style="color:#166534;">&#10004; Ưu điểm</h3>
+            <ul style="margin:0; padding-left:20px;">
+              <li>Tăng tổng liều sinh học lên bướu (BED<sub>bướu</sub>) mà không làm tăng biến chứng mô muộn.</li>
+              <li>Tận dụng tối đa khả năng sửa chữa SLD của mô lành và tái phân bố chu kỳ tế bào bướu.</li>
+              <li>Cải thiện rõ rệt tỷ lệ kiểm soát tại chỗ ở ung thư đầu cổ và phổi.</li>
+            </ul>
+          </div>
+          <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:16px;">
+            <h3 style="color:#9f1239;">&#10006; Nhược điểm</h3>
+            <ul style="margin:0; padding-left:20px;">
+              <li>Tăng mức độ độc tính cấp trên niêm mạc và da trong quá trình điều trị.</li>
+              <li>Bệnh nhân phải di chuyển tới trung tâm xạ trị 2 lần/ngày (cách nhau &ge; 6 giờ).</li>
+              <li>Tăng tải vận hành máy gia tốc tuyến tính (LINAC) và nhân lực vật lý – kỹ thuật.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TRANG 6B: BẰNG CHỨNG LÂM SÀNG                             -->
+    <!-- ========================================================= -->
+    <section id="page-bang-chung" class="page-section">
+      <div class="page-header">
+        <h1>Phác đồ và Bằng chứng lâm sàng</h1>
+        <p>Các thử nghiệm lâm sàng ngẫu nhiên đối chứng (RCT) nền tảng chứng minh hiệu quả của Hyperfractionation.</p>
+      </div>
+
+      <div class="card">
+        <h2>Tổng hợp các thử nghiệm lâm sàng tiêu biểu</h2>
+        <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">(Vuốt ngang bảng để xem đầy đủ thông tin trên màn hình điện thoại)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thử nghiệm</th>
+                <th>Loại bệnh</th>
+                <th>Phác đồ so sánh</th>
+                <th>Kết quả lâm sàng chính</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>EORTC 22791</strong><br><span style="color:var(--muted); font-size:0.85rem;">(Horiot et al., 1992)</span></td>
+                <td>Ung thư biểu mô hầu họng (T2–T3, N0–N1)</td>
+                <td><strong>Hyperfractionation:</strong> 80,5 Gy / 70 buổi (1,15 Gy &times; 2/ngày, 7 tuần)<br><strong>Quy ước:</strong> 70 Gy / 35 buổi (2 Gy/ngày)</td>
+                <td>Kiểm soát tại chỗ 5 năm tăng từ <strong>40% lên 59%</strong> (p = 0,02); không làm tăng độc tính mô muộn.</td>
+              </tr>
+              <tr>
+                <td><strong>RTOG 9003</strong><br><span style="color:var(--muted); font-size:0.85rem;">(Fu et al., 2000; Beitler 2014)</span></td>
+                <td>Ung thư đầu cổ tiến triển tại chỗ (LA-HNSCC)</td>
+                <td><strong>Hyperfractionation:</strong> 81,6 Gy / 68 buổi (1,2 Gy &times; 2/ngày)<br><strong>Quy ước:</strong> 70 Gy / 35 buổi (cùng 2 nhánh tăng tốc khác)</td>
+                <td>Nhánh Hyperfractionation đạt kiểm soát tại chỗ – tại vùng và sống còn toàn bộ (OS) 5 năm cao nhất, độc tính muộn tương đương quy ước.</td>
+              </tr>
+              <tr>
+                <td><strong>Turrisi 1999</strong><br><span style="color:var(--muted); font-size:0.85rem;">(INT 0096, NEJM)</span></td>
+                <td>Ung thư phổi tế bào nhỏ giai đoạn khu trú (LS-SCLC)</td>
+                <td><strong>Hyperfractionation tăng tốc:</strong> 45 Gy / 30 buổi (1,5 Gy &times; 2/ngày, 3 tuần)<br><strong>Quy ước:</strong> 45 Gy / 25 buổi (1,8 Gy/ngày, 5 tuần)</td>
+                <td>Tăng sống còn 5 năm từ <strong>16% lên 26%</strong> (p = 0,04) và giảm tái phát tại chỗ; viêm thực quản cấp độ 3 cao hơn (27% vs 11%).</td>
+              </tr>
+              <tr>
+                <td><strong>CONVERT</strong><br><span style="color:var(--muted); font-size:0.85rem;">(Faivre-Finn et al., 2017)</span></td>
+                <td>Ung thư phổi tế bào nhỏ giai đoạn khu trú (LS-SCLC)</td>
+                <td><strong>Hyperfractionation:</strong> 45 Gy / 30 buổi (1,5 Gy &times; 2/ngày)<br><strong>Quy ước liều cao:</strong> 66 Gy / 33 buổi (2 Gy/ngày)</td>
+                <td>Sống còn toàn bộ tương đương giữa hai nhánh (trung vị 30 tháng vs 25 tháng, p = 0,14), khẳng định 45 Gy BID vẫn là phác đồ chuẩn hiệu quả.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TRANG 6C: TÀI LIỆU THAM KHẢO                              -->
+    <!-- ========================================================= -->
+    <section id="page-tai-lieu" class="page-section">
+      <div class="page-header">
+        <h1>Tài liệu tham khảo</h1>
+        <p>Giáo trình chuẩn, bài báo nền tảng và công cụ tra cứu y sinh học phục vụ đồ án.</p>
+      </div>
+
+      <div class="card">
+        <h2>1. Sách giáo khoa kinh điển</h2>
+        <div class="ref-item">
+          <div>
+            <strong>Eric J. Hall &amp; Amato J. Giaccia</strong> — <em>Radiobiology for the Radiologist</em> (8th Edition, Wolters Kluwer).<br>
+            <span style="color:var(--muted); font-size:0.88rem;">Chương về phân liều xạ trị, mô hình LQ và hiệu ứng thời gian – liều lượng.</span>
+          </div>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Radiobiology+for+the+Radiologist+Hall" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Mở nguồn &#8599;</a>
+        </div>
+        <div class="ref-item">
+          <div>
+            <strong>Michael C. Joiner &amp; Albert J. van der Kogel</strong> — <em>Basic Clinical Radiobiology</em> (5th Edition, CRC Press).<br>
+            <span style="color:var(--muted); font-size:0.88rem;">Tài liệu chuẩn châu Âu về tính toán BED, EQD2, tái sinh tế bào và sửa chữa chưa hoàn toàn.</span>
+          </div>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Basic+Clinical+Radiobiology+Joiner" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Mở nguồn &#8599;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Bài báo nền tảng &amp; Thử nghiệm lâm sàng</h2>
+        <div class="ref-item">
+          <div>
+            <strong>Jack F. Fowler (1989)</strong> — <em>The linear-quadratic formula and progress in fractionated radiotherapy</em>, Br J Radiol, 62(740), 679–694.
+          </div>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/2670032/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PubMed &#8599;</a>
+        </div>
+        <div class="ref-item">
+          <div>
+            <strong>Horiot J.C. et al. (1992)</strong> — <em>Hyperfractionation versus conventional fractionation in oropharyngeal carcinoma (EORTC 22791)</em>, Radiother Oncol, 25(4), 231–241.
+          </div>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/1480768/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PubMed &#8599;</a>
+        </div>
+        <div class="ref-item">
+          <div>
+            <strong>Fu K.K. et al. (2000)</strong> — <em>A RTOG phase III randomized study to compare hyperfractionation and two variants of accelerated fractionation to standard fractionation (RTOG 9003)</em>, IJROBP.
+          </div>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/10946032/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PubMed &#8599;</a>
+        </div>
+        <div class="ref-item">
+          <div>
+            <strong>Turrisi A.T. et al. (1999)</strong> — <em>Twice-daily compared with once-daily thoracic radiotherapy in limited small-cell lung cancer</em>, N Engl J Med, 340(4), 265–271.
+          </div>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/9920950/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PubMed &#8599;</a>
+        </div>
+        <div class="ref-item">
+          <div>
+            <strong>Faivre-Finn C. et al. (2017)</strong> — <em>Concurrent once-daily versus twice-daily chemoradiotherapy in limited-stage SCLC (CONVERT)</em>, Lancet Oncol, 18(8), 1116–1125.
+          </div>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/28642008/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PubMed &#8599;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Công cụ và nguồn tìm kiếm</h2>
+        <div class="ref-item">
+          <div>
+            <strong>PubMed (NCBI)</strong> — Thư viện Y khoa Quốc gia Hoa Kỳ tra cứu bài báo sinh học bức xạ &amp; xạ trị lâm sàng.
+          </div>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Truy cập PubMed &#8599;</a>
+        </div>
+        <div class="ref-item">
+          <div>
+            <strong>IAEA Human Health Campus</strong> — Tài liệu đào tạo Vật lý Y khoa và Xạ trị của Cơ quan Năng lượng Nguyên tử Quốc tế.
+          </div>
+          <a href="https://humanhealth.iaea.org/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Truy cập IAEA &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TRANG 6D: THÀNH VIÊN NHÓM 5                               -->
+    <!-- ========================================================= -->
+    <section id="page-thanh-vien" class="page-section">
+      <div class="page-header">
+        <h1>Thành viên Nhóm 5</h1>
+        <p>Phân công nhiệm vụ xây dựng nội dung chuyên môn và phát triển ứng dụng web.</p>
+      </div>
+
+      <div class="member-grid">
+        <div class="member-card">
+          <div class="member-avatar">TV1</div>
+          <span class="member-role">Nhóm trưởng</span>
+          <h4>Thành viên 1</h4>
+          <p>Điều phối chung, kiểm duyệt nội dung &amp; báo cáo</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-avatar">TV2</div>
+          <span class="member-role">Cơ sở lý thuyết</span>
+          <h4>Thành viên 2</h4>
+          <p>Mô hình LQ, nguyên lý 5R, bảng tham số &alpha;/&beta;</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-avatar">TV3</div>
+          <span class="member-role">Module 1</span>
+          <h4>Thành viên 3</h4>
+          <p>Công cụ tính BED &amp; EQD2 không tái sinh</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-avatar">TV4</div>
+          <span class="member-role">Module 2</span>
+          <h4>Thành viên 4</h4>
+          <p>Công cụ tính BED có tái sinh &amp; biểu đồ theo T</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-avatar">TV5</div>
+          <span class="member-role">Module 3</span>
+          <h4>Thành viên 5</h4>
+          <p>Công cụ chuyển đổi phác đồ điều trị tương đương</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-avatar">TV6</div>
+          <span class="member-role">Module 4</span>
+          <h4>Thành viên 6</h4>
+          <p>Công cụ sửa sai phân liều &amp; tính liều bù</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-avatar">TV7</div>
+          <span class="member-role">Lâm sàng &amp; Tài liệu</span>
+          <h4>Thành viên 7</h4>
+          <p>Tổng hợp bằng chứng thử nghiệm &amp; tài liệu tham khảo</p>
+        </div>
+
+        <div class="member-card">
+          <div class="member-avatar">TV8</div>
+          <span class="member-role">Giao diện &amp; Kỹ thuật</span>
+          <h4>Thành viên 8</h4>
+          <p>Thiết kế wireframe, lập trình web &amp; kiểm thử</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 24px; border-left: 5px solid var(--teal);">
+        <h3>Thông tin môn học &amp; Giảng viên hướng dẫn</h3>
+        <p style="margin: 6px 0;"><strong>Môn học:</strong> Sinh học bức xạ</p>
+        <p style="margin: 6px 0;"><strong>Nhóm thực hiện:</strong> Nhóm 5</p>
+        <p style="margin: 6px 0 0 0;"><strong>Giảng viên hướng dẫn:</strong> <em>[Nhập họ tên Giảng viên hướng dẫn tại đây]</em></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHÂN TRANG ĐỒNG NHẤT -->
+  <footer>
+    <div id="footer-module-ref" class="module-ref-note hidden">
+      Tài liệu tham khảo của module: Hall &amp; Giaccia; Joiner &amp; van der Kogel; Fowler (1989)
+    </div>
+    <div>Nhóm 5 | Môn Sinh học bức xạ | Giảng viên hướng dẫn | 2026</div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT XỬ LÝ ĐIỀU HƯỚNG & TÍNH TOÁN 4 MODULE          -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------- 1. ĐIỀU HƯỚNG ĐA TRANG (CLIENT-SIDE ROUTING) ----------
+    const validRoutes = [
+      'trang-chu', 'ly-thuyet', 'module-1', 'module-2',
+      'module-3', 'module-4', 'bang-chung', 'tai-lieu', 'thanh-vien'
+    ];
+
+    function navigateTo(route) {
+      if (!validRoutes.includes(route)) route = 'trang-chu';
+
+      // Ẩn toàn bộ trang, hiển thị trang được chọn
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      const targetSec = document.getElementById('page-' + route);
+      if (targetSec) targetSec.classList.add('active');
+
+      // Cập nhật gạch chân trên menu
+      document.querySelectorAll('#mainNav a').forEach(link => {
+        if (link.dataset.route === route) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Hiển thị ghi chú tài liệu tham khảo ở chân trang cho Module 1-4
+      const footerNote = document.getElementById('footer-module-ref');
+      if (route.startsWith('module-')) {
+        footerNote.classList.remove('hidden');
+      } else {
+        footerNote.classList.add('hidden');
+      }
+
+      // Vẽ lại biểu đồ Module 2 khi mở trang Module 2
+      if (route === 'module-2') {
+        drawModule2Chart();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[data-route]');
+      if (link) {
+        e.preventDefault();
+        const route = link.dataset.route;
+        history.pushState(null, '', '#' + route);
+        navigateTo(route);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashRoute = window.location.hash.replace('#', '');
+      navigateTo(hashRoute || 'trang-chu');
+    });
+
+    // ---------- HÀM TIỆN ÍCH ----------
+    function round1(val) {
+      return (Math.round(val * 10) / 10).toFixed(1).replace('.', ',');
+    }
+
+    function round2(val) {
+      return (Math.round(val * 100) / 100).toFixed(2).replace('.', ',');
+    }
+
+    function calcBED(n, d, ab, hm = 0) {
+      return n * d * (1 + (d / ab) * (1 + hm));
+    }
+
+    function calcEQD2(bed, ab) {
+      return bed / (1 + 2 / ab);
+    }
+
+    // ---------- 2. MODULE 1: BED KHÔNG TÍNH TÁI SINH ----------
+    function runModule1() {
+      const nInput = document.getElementById('m1-n');
+      const dInput = document.getElementById('m1-d');
+      const abHInput = document.getElementById('m1-ab-healthy');
+      const abTInput = document.getElementById('m1-ab-tumor');
+
+      const errN = document.getElementById('err-m1-n');
+      const errD = document.getElementById('err-m1-d');
+      const errAbH = document.getElementById('err-m1-ab-healthy');
+      const errAbT = document.getElementById('err-m1-ab-tumor');
+
+      [nInput, dInput, abHInput, abTInput].forEach(el => el.classList.remove('input-error'));
+      [errN, errD, errAbH, errAbT].forEach(el => el.textContent = '');
+
+      const n = Number(nInput.value);
+      const d = Number(dInput.value);
+      const abH = Number(abHInput.value);
+      const abT = Number(abTInput.value);
+
+      let hasError = false;
+      if (!nInput.value || !Number.isInteger(n) || n <= 0) {
+        nInput.classList.add('input-error');
+        errN.textContent = 'Số buổi n phải là số nguyên dương (n ≥ 1).';
+        hasError = true;
+      }
+      if (!dInput.value || isNaN(d) || d <= 0) {
+        dInput.classList.add('input-error');
+        errD.textContent = 'Liều mỗi buổi d phải lớn hơn 0 Gy.';
+        hasError = true;
+      }
+      if (!abHInput.value || isNaN(abH) || abH <= 0) {
+        abHInput.classList.add('input-error');
+        errAbH.textContent = 'Tham số α/β mô lành phải lớn hơn 0.';
+        hasError = true;
+      }
+      if (!abTInput.value || isNaN(abT) || abT <= 0) {
+        abTInput.classList.add('input-error');
+        errAbT.textContent = 'Tham số α/β mô bướu phải lớn hơn 0.';
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      const bedH = calcBED(n, d, abH);
+      const eqd2H = calcEQD2(bedH, abH);
+      const bedT = calcBED(n, d, abT);
+      const eqd2T = calcEQD2(bedT, abT);
+
+      document.getElementById('m1-res-ab-h').textContent = abH;
+      document.getElementById('m1-res-ab-t').textContent = abT;
+      document.getElementById('m1-bed-h').textContent = round1(bedH) + ' Gy';
+      document.getElementById('m1-eqd2-h').textContent = round1(eqd2H) + ' Gy';
+      document.getElementById('m1-bed-t').textContent = round1(bedT) + ' Gy';
+      document.getElementById('m1-eqd2-t').textContent = round1(eqd2T) + ' Gy';
+
+      // Cập nhật bảng so sánh cạnh phác đồ chuẩn 70 Gy / 35 buổi (d = 2 Gy)
+      const stdBedH = calcBED(35, 2, abH);
+      const stdEqd2H = calcEQD2(stdBedH, abH);
+      const stdBedT = calcBED(35, 2, abT);
+      const stdEqd2T = calcEQD2(stdBedT, abT);
+
+      document.getElementById('m1-cmp-label').textContent = `${n} × ${d} Gy`;
+      const rows = [
+        ['Tổng liều vật lý D', '70,0 Gy', `${round1(n * d)} Gy`, `${(n * d - 70 >= 0 ? '+' : '') + round1(n * d - 70)} Gy`],
+        [`BED mô lành (α/β=${abH})`, `${round1(stdBedH)} Gy`, `${round1(bedH)} Gy`, `${(bedH - stdBedH >= 0 ? '+' : '') + round1(bedH - stdBedH)} Gy`],
+        [`EQD2 mô lành (α/β=${abH})`, `${round1(stdEqd2H)} Gy`, `${round1(eqd2H)} Gy`, `${(eqd2H - stdEqd2H >= 0 ? '+' : '') + round1(eqd2H - stdEqd2H)} Gy`],
+        [`BED mô bướu (α/β=${abT})`, `${round1(stdBedT)} Gy`, `${round1(bedT)} Gy`, `${(bedT - stdBedT >= 0 ? '+' : '') + round1(bedT - stdBedT)} Gy`],
+        [`EQD2 mô bướu (α/β=${abT})`, `${round1(stdEqd2T)} Gy`, `${round1(eqd2T)} Gy`, `${(eqd2T - stdEqd2T >= 0 ? '+' : '') + round1(eqd2T - stdEqd2T)} Gy`]
+      ];
+
+      document.getElementById('m1-compare-body').innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r[0]}</strong></td>
+          <td>${r[1]}</td>
+          <td><strong>${r[2]}</strong></td>
+          <td>${r[3]}</td>
+        </tr>
+      `).join('');
+      document.getElementById('m1-compare-wrap').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-m1-calc').addEventListener('click', runModule1);
+    document.getElementById('btn-m1-example').addEventListener('click', () => {
+      document.getElementById('m1-n').value = 70;
+      document.getElementById('m1-d').value = 1.15;
+      document.getElementById('m1-ab-healthy').value = 3;
+      document.getElementById('m1-ab-tumor').value = 10;
+      runModule1();
+    });
+
+    // ---------- 3. MODULE 2: BED CÓ TÍNH TÁI SINH ----------
+    const m2TInput = document.getElementById('m2-T');
+    const m2TSlider = document.getElementById('m2-T-slider');
+
+    m2TSlider.addEventListener('input', () => {
+      m2TInput.value = m2TSlider.value;
+      runModule2();
+    });
+
+    m2TInput.addEventListener('input', () => {
+      const val = Number(m2TInput.value);
+      if (val >= 1 && val <= 90) {
+        m2TSlider.value = val;
+      }
+      runModule2();
+    });
+
+    function runModule2() {
+      const n = Number(document.getElementById('m2-n').value) || 35;
+      const d = Number(document.getElementById('m2-d').value) || 2;
+      const abH = Number(document.getElementById('m2-ab-healthy').value) || 3;
+      const abT = Number(document.getElementById('m2-ab-tumor').value) || 10;
+      const T = Number(document.getElementById('m2-T').value);
+      const Tk = Number(document.getElementById('m2-Tk').value);
+      const K = Number(document.getElementById('m2-K').value);
+      const hm = Number(document.getElementById('m2-hm').value) || 0;
+
+      const errBox = document.getElementById('m2-err-box');
+      const warnTk = document.getElementById('m2-warning-tk');
+      errBox.classList.add('hidden');
+      warnTk.classList.add('hidden');
+
+      if (n <= 0 || d <= 0 || abH <= 0 || abT <= 0 || isNaN(T) || T <= 0 || isNaN(Tk) || Tk < 0 || isNaN(K) || K < 0) {
+        errBox.textContent = 'Vui lòng nhập các thông số hợp lệ (n, d, α/β, T > 0 và Tk, K ≥ 0).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const bedH = calcBED(n, d, abH, hm);
+      const bedTNoRep = calcBED(n, d, abT, hm);
+      let loss = 0;
+
+      if (T <= Tk) {
+        warnTk.classList.remove('hidden');
+      } else {
+        loss = K * (T - Tk);
+      }
+
+      const bedTRep = bedTNoRep - loss;
+
+      document.getElementById('m2-bed-h').textContent = round1(bedH) + ' Gy';
+      document.getElementById('m2-bed-t-norep').textContent = round1(bedTNoRep) + ' Gy';
+      document.getElementById('m2-bed-t-loss').textContent = round1(loss) + ' Gy';
+      document.getElementById('m2-bed-t-rep').textContent = round1(bedTRep) + ' Gy';
+
+      drawModule2Chart(n, d, abT, T, Tk, K, hm);
+    }
+
+    function drawModule2Chart(n = 35, d = 2, abT = 10, curT = 47, Tk = 28, K = 0.9, hm = 0) {
+      const canvas = document.getElementById('m2-chart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const bed0 = calcBED(n, d, abT, hm);
+      const maxT = Math.max(80, curT + 15, Tk + 30);
+      const maxY = Math.ceil((bed0 + 15) / 10) * 10;
+
+      const padL = 58, padR = 24, padT = 22, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const toX = (t) => padL + (t / maxT) * plotW;
+      const toY = (val) => padT + plotH - (Math.max(0, val) / maxY) * plotH;
+
+      // Lưới ngang
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.font = '12px Segoe UI, sans-serif';
+      ctx.fillStyle = '#64748b';
+      for (let yVal = 0; yVal <= maxY; yVal += 20) {
+        const y = toY(yVal);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        ctx.fillText(yVal + ' Gy', 8, y + 4);
+      }
+
+      // Trục X & Y
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, H - padB);
+      ctx.lineTo(W - padR, H - padB);
+      ctx.stroke();
+
+      // Nhãn trục X
+      for (let tTick = 0; tTick <= maxT; tTick += 10) {
+        const x = toX(tTick);
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(tTick + 'd', x - 10, H - padB + 18);
+      }
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      ctx.fillText('Thời gian điều trị T (ngày)', padL + plotW / 2 - 75, H - 6);
+
+      // Đường thẳng đứng đánh dấu Tk
+      const xTk = toX(Tk);
+      ctx.save();
+      ctx.strokeStyle = '#f59e0b';
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(xTk, padT);
+      ctx.lineTo(xTk, H - padB);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#b45309';
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      ctx.fillText(`Tk = ${Tk} ngày`, Math.min(xTk + 6, W - 95), padT + 14);
+
+      // Đường biểu diễn BED theo T
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(bed0));
+      ctx.lineTo(toX(Tk), toY(bed0));
+      const endBed = Math.max(0, bed0 - K * (maxT - Tk));
+      const tZero = K > 0 ? Tk + bed0 / K : maxT;
+      if (tZero < maxT) {
+        ctx.lineTo(toX(tZero), toY(0));
+      } else {
+        ctx.lineTo(toX(maxT), toY(endBed));
+      }
+      ctx.stroke();
+
+      // Điểm T hiện tại
+      const curBed = Math.max(0, curT > Tk ? bed0 - K * (curT - Tk) : bed0);
+      const cx = toX(curT);
+      const cy = toY(curBed);
+
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f2942';
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      ctx.fillText(`T=${curT}d (${round1(curBed)} Gy)`, Math.min(cx + 8, W - 135), Math.max(cy - 8, padT + 26));
+    }
+
+    document.getElementById('btn-m2-calc').addEventListener('click', runModule2);
+    document.getElementById('btn-m2-example').addEventListener('click', () => {
+      document.getElementById('m2-n').value = 35;
+      document.getElementById('m2-d').value = 2;
+      document.getElementById('m2-ab-healthy').value = 3;
+      document.getElementById('m2-ab-tumor').value = 10;
+      document.getElementById('m2-T').value = 47;
+      document.getElementById('m2-T-slider').value = 47;
+      document.getElementById('m2-Tk').value = 28;
+      document.getElementById('m2-K').value = 0.9;
+      document.getElementById('m2-hm').value = 0;
+      runModule2();
+    });
+
+    // ---------- 4. MODULE 3: CHUYỂN ĐỔI PHÁC ĐỒ ----------
+    const m3ModeSelect = document.getElementById('m3-mode');
+    const m3FixedLabel = document.getElementById('m3-fixed-label');
+    const m3FixedInput = document.getElementById('m3-fixed-val');
+
+    m3ModeSelect.addEventListener('change', () => {
+      const mode = m3ModeSelect.value;
+      if (mode === 'keep_n') {
+        m3FixedLabel.textContent = 'Số buổi cố định nB cho phác đồ B';
+        m3FixedInput.placeholder = 'vd: 70';
+      } else if (mode === 'keep_d') {
+        m3FixedLabel.textContent = 'Liều mỗi buổi cố định dB (Gy) cho phác đồ B';
+        m3FixedInput.placeholder = 'vd: 1.15';
+      } else if (mode === 'hypo_to_conv') {
+        m3FixedLabel.textContent = 'Liều quy ước dB (Gy) cho phác đồ B';
+        m3FixedInput.value = '2';
+        m3FixedInput.placeholder = 'vd: 2';
+      } else if (mode === 'conv_to_hypo') {
+        m3FixedLabel.textContent = 'Liều phân liều nhỏ dB (Gy) cho phác đồ B';
+        m3FixedInput.placeholder = 'vd: 1.15';
+      }
+    });
+
+    function runModule3() {
+      const nA = Number(document.getElementById('m3-na').value);
+      const dA = Number(document.getElementById('m3-da').value);
+      const ab = Number(document.getElementById('m3-ab').value);
+      const mode = m3ModeSelect.value;
+      const fixedVal = Number(m3FixedInput.value);
+
+      const errBox = document.getElementById('m3-err-box');
+      const warnBox = document.getElementById('m3-threshold-warn');
+      const noteEl = document.getElementById('m3-rounding-note');
+      errBox.classList.add('hidden');
+      warnBox.classList.add('hidden');
+      noteEl.textContent = '';
+
+      if (!Number.isInteger(nA) || nA <= 0 || dA <= 0 || ab <= 0 || fixedVal <= 0) {
+        errBox.textContent = 'Vui lòng nhập đầy đủ giá trị dương hợp lệ (nA nguyên dương; dA, α/β và giá trị cố định > 0).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const bedTarget = calcBED(nA, dA, ab);
+      let nB, dB;
+
+      if (mode === 'keep_n') {
+        if (!Number.isInteger(fixedVal) || fixedVal <= 0) {
+          errBox.textContent = 'Số buổi cố định nB phải là số nguyên dương.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        nB = fixedVal;
+        dB = (-ab + Math.sqrt(ab * ab + (4 * ab * bedTarget) / nB)) / 2;
+        noteEl.textContent = `Ghi chú: Giữ cố định nB = ${nB} buổi, giải phương trình bậc hai thu được dB = ${round2(dB)} Gy/buổi.`;
+      } else {
+        dB = fixedVal;
+        const dTotalExact = bedTarget / (1 + dB / ab);
+        const nExact = dTotalExact / dB;
+        nB = Math.max(1, Math.round(nExact));
+        noteEl.textContent = `Ghi chú: Số buổi lý thuyết n = ${round2(nExact)} buổi, được làm tròn tới số nguyên gần nhất là ${nB} buổi (tổng liều thực tế D = ${round1(nB * dB)} Gy).`;
+      }
+
+      const dTotA = nA * dA;
+      const bedHealthyA = calcBED(nA, dA, 3);
+      const bedTumorA = calcBED(nA, dA, 10);
+
+      const dTotB = nB * dB;
+      const bedHealthyB = calcBED(nB, dB, 3);
+      const bedTumorB = calcBED(nB, dB, 10);
+
+      document.getElementById('m3-result-body').innerHTML = `
+        <tr>
+          <td><strong>Phác đồ A</strong></td>
+          <td>${nA}</td>
+          <td>${round2(dA)} Gy</td>
+          <td>${round1(dTotA)} Gy</td>
+          <td>${round1(bedHealthyA)} Gy</td>
+          <td>${round1(bedTumorA)} Gy</td>
+        </tr>
+        <tr style="background:#f0f9ff;">
+          <td><strong>Phác đồ B</strong></td>
+          <td><strong>${nB}</strong></td>
+          <td><strong>${round2(dB)} Gy</strong></td>
+          <td><strong>${round1(dTotB)} Gy</strong></td>
+          <td><strong>${round1(bedHealthyB)} Gy</strong></td>
+          <td><strong>${round1(bedTumorB)} Gy</strong></td>
+        </tr>
+      `;
+
+      // Cảnh báo khi BED mô bướu B thấp hơn A hoặc BED mô lành vượt ngưỡng A
+      const warnings = [];
+      if (bedTumorB < bedTumorA - 0.15) {
+        warnings.push(`BED mô bướu của phác đồ B (${round1(bedTumorB)} Gy) thấp hơn phác đồ A (${round1(bedTumorA)} Gy).`);
+      }
+      if (bedHealthyB > bedHealthyA + 0.15) {
+        warnings.push(`BED mô lành của phác đồ B (${round1(bedHealthyB)} Gy) vượt ngưỡng phác đồ A (${round1(bedHealthyA)} Gy).`);
+      }
+      if (warnings.length > 0) {
+        document.getElementById('m3-threshold-text').textContent = 'Cảnh báo: ' + warnings.join(' ');
+        warnBox.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('btn-m3-calc').addEventListener('click', runModule3);
+    document.getElementById('btn-m3-example').addEventListener('click', () => {
+      document.getElementById('m3-na').value = 35;
+      document.getElementById('m3-da').value = 2;
+      document.getElementById('m3-ab').value = 3;
+      m3ModeSelect.value = 'conv_to_hypo';
+      m3ModeSelect.dispatchEvent(new Event('change'));
+      m3FixedInput.value = 1.15;
+      runModule3();
+    });
+
+    // ---------- 5. MODULE 4: SỬA SAI PHÂN LIỀU ----------
+    const m4Body = document.getElementById('m4-sessions-body');
+
+    function renderM4Row(sessionNum, planDose, actualDose) {
+      const ab = Number(document.getElementById('m4-ab').value) || 3;
+      const bedRow = actualDose > 0 ? round1(calcBED(1, actualDose, ab)) : '0,0';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="session-idx">${sessionNum}</td>
+        <td><input type="number" class="m4-plan-cell" value="${planDose}" step="any" min="0" /></td>
+        <td><input type="number" class="m4-actual-cell" value="${actualDose}" step="any" min="0" /></td>
+        <td class="m4-bed-cell">${bedRow} Gy</td>
+        <td><button type="button" class="btn btn-danger btn-del-row">Xóa</button></td>
+      `;
+      m4Body.appendChild(tr);
+      updateM4RowIndices();
+    }
+
+    function updateM4RowIndices() {
+      const ab = Number(document.getElementById('m4-ab').value) || 3;
+      m4Body.querySelectorAll('tr').forEach((tr, idx) => {
+        tr.querySelector('.session-idx').textContent = idx + 1;
+        const actVal = Number(tr.querySelector('.m4-actual-cell').value) || 0;
+        tr.querySelector('.m4-bed-cell').textContent = round1(calcBED(1, actVal, ab)) + ' Gy';
+      });
+    }
+
+    m4Body.addEventListener('input', (e) => {
+      if (e.target.classList.contains('m4-plan-cell')) {
+        // Mặc định liều thực tế bằng liều kế hoạch nếu người dùng sửa liều kế hoạch
+        const row = e.target.closest('tr');
+        row.querySelector('.m4-actual-cell').value = e.target.value;
+      }
+      updateM4RowIndices();
+    });
+
+    m4Body.addEventListener('click', (e) => {
+      if (e.target.classList.contains('btn-del-row')) {
+        e.target.closest('tr').remove();
+        updateM4RowIndices();
+      }
+    });
+
+    document.getElementById('btn-m4-add-row').addEventListener('click', () => {
+      const defaultD = Number(document.getElementById('m4-d').value) || 2;
+      const nextNum = m4Body.querySelectorAll('tr').length + 1;
+      renderM4Row(nextNum, defaultD, defaultD);
+    });
+
+    function loadM4ExampleData() {
+      document.getElementById('m4-n').value = 30;
+      document.getElementById('m4-d').value = 2;
+      document.getElementById('m4-ab').value = 3;
+      document.getElementById('m4-m').value = 25;
+      m4Body.innerHTML = '';
+      renderM4Row(1, 2, 2);
+      renderM4Row(2, 2, 2);
+      renderM4Row(3, 2, 2);
+      renderM4Row(4, 2, 2);
+      renderM4Row(5, 2, 3); // Buổi 5 xạ nhầm 3 Gy
+    }
+
+    function runModule4() {
+      const n = Number(document.getElementById('m4-n').value);
+      const dPlan = Number(document.getElementById('m4-d').value);
+      const ab = Number(document.getElementById('m4-ab').value);
+      const m = Number(document.getElementById('m4-m').value);
+
+      const errBox = document.getElementById('m4-err-box');
+      const devWarn = document.getElementById('m4-dev-warn');
+      errBox.classList.add('hidden');
+      devWarn.classList.add('hidden');
+
+      if (!Number.isInteger(n) || n <= 0 || dPlan <= 0 || ab <= 0 || !Number.isInteger(m) || m <= 0) {
+        errBox.textContent = 'Vui lòng nhập đầy đủ thông số kế hoạch hợp lệ (n, m nguyên dương; d, α/β > 0).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      updateM4RowIndices();
+      const actualInputs = Array.from(m4Body.querySelectorAll('.m4-actual-cell'));
+      if (actualInputs.length === 0) {
+        errBox.textContent = 'Vui lòng thêm ít nhất 1 buổi đã xạ vào bảng.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      let bedDoneLimit = 0;
+      let bedDoneHealthy = 0;
+      let bedDoneTumor = 0;
+      let doseDoneTotal = 0;
+
+      for (const inp of actualInputs) {
+        const dAct = Number(inp.value);
+        if (isNaN(dAct) || dAct < 0) {
+          errBox.textContent = 'Liều thực tế trong bảng không được âm.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        doseDoneTotal += dAct;
+        bedDoneLimit += calcBED(1, dAct, ab);
+        bedDoneHealthy += calcBED(1, dAct, 3);
+        bedDoneTumor += calcBED(1, dAct, 10);
+      }
+
+      const bedTargetLimit = calcBED(n, dPlan, ab);
+      const bedTargetHealthy = calcBED(n, dPlan, 3);
+      const bedTargetTumor = calcBED(n, dPlan, 10);
+
+      const bedRem = bedTargetLimit - bedDoneLimit;
+      let dComp = 0;
+
+      if (bedRem <= 0) {
+        dComp = 0;
+        devWarn.textContent = 'Cảnh báo: BED đã xạ đã đạt hoặc vượt BED mục tiêu!';
+        devWarn.classList.remove('hidden');
+      } else {
+        dComp = (-ab + Math.sqrt(ab * ab + (4 * ab * bedRem) / m)) / 2;
+      }
+
+      const totalNewDose = doseDoneTotal + m * dComp;
+      const bedAfterHealthy = bedDoneHealthy + calcBED(m, dComp, 3);
+      const bedAfterTumor = bedDoneTumor + calcBED(m, dComp, 10);
+
+      document.getElementById('m4-bed-target').textContent = round1(bedTargetLimit) + ' Gy';
+      document.getElementById('m4-bed-done').textContent = round1(bedDoneLimit) + ' Gy';
+      document.getElementById('m4-bed-rem').textContent = round1(Math.max(0, bedRem)) + ' Gy';
+      document.getElementById('m4-d-comp').textContent = round2(dComp) + ' Gy/buổi';
+      document.getElementById('m4-total-new').textContent = round1(totalNewDose) + ' Gy';
+
+      document.getElementById('m4-chk-healthy').textContent = `${round1(bedTargetHealthy)} / ${round1(bedAfterHealthy)} Gy`;
+      document.getElementById('m4-chk-tumor').textContent = `${round1(bedTargetTumor)} / ${round1(bedAfterTumor)} Gy`;
+
+      if (bedRem > 0 && Math.abs(dComp - dPlan) / dPlan > 0.15) {
+        devWarn.textContent = `Cảnh báo: Liều bù (${round2(dComp)} Gy/buổi) lệch hơn 15% so với liều kế hoạch (${round2(dPlan)} Gy/buổi). Cần cân nhắc điều chỉnh số buổi m.`;
+        devWarn.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('btn-m4-calc').addEventListener('click', runModule4);
+    document.getElementById('btn-m4-example').addEventListener('click', () => {
+      loadM4ExampleData();
+      runModule4();
+    });
+
+    // Khởi tạo mặc định khi tải trang
+    loadM4ExampleData();
+    const initialHash = window.location.hash.replace('#', '');
+    navigateTo(initialHash || 'trang-chu');
+  </script>
+</body>
+</html>
